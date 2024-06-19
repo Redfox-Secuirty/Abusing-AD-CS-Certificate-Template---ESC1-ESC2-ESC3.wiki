@@ -78,19 +78,19 @@ One of the most significant risks associated with AD CS is domain escalation. Th
 
 # **Practical: Domain Escalation using ESC1**
 
-**Understanding ESC1 Domain Escalation Scenario**
+****Understanding ESC1 Domain Escalation Scenario****
 
 The ESC1 (Escalation 1) scenario is the initial domain escalation scenario and is part of a collection of escalation scenarios that exploit misconfigured AD CS certificate templates.
 
-**Misconfiguration in ESC1**
+****Misconfiguration in ESC1****
 
 The primary misconfiguration in this domain escalation scenario involves “Client Authentication” EKU and the ability to specify an alternate user in the certificate request. If a certificate template permits the inclusion of a subjectAltName (SAN) different from the user initiating the certificate request (CSR), it opens the possibility to request a certificate as any user within the domain.
 
-**Exploiting ESC1 for Unauthorized Access and Privilege Escalation**
+****Exploiting ESC1 for Unauthorized Access and Privilege Escalation****
 
 Suppose we compromise the domain account sara; we can utilize it to enumerate the CA's certificate templates to identify those that allow the inclusion of alternate names (SAN) and specified “Client Authentication” EKU. If such templates are found, we can request a certificate using the compromised sara account's credentials, including the desired alternate account (e.g., Administrator) in the SAN field. Upon successful issuance of the certificate, the ADCS server sends the certificate back, enabling us to use it to authenticate as the specified account in the SAN. This could potentially lead to unauthorized access and privilege escalation by authenticating as a higher-privileged user using the acquired certificate as credentials.
 
-## **ESC1 Abuse Requirements**
+**## **ESC1 Abuse Requirements****
 
 The following conditions should be met to abuse ESC1:
 
@@ -106,13 +106,13 @@ The following conditions should be met to abuse ESC1:
 
 > * The certificate template should allows requesters to specify a subjectAltName in the CSR.
 
-### **ESC1 Enumeration**
+**### **ESC1 Enumeration****
 
 This section will cover how to enumerate ADCS to find vulnerable components like, misconfigured certificate templates.
 
 Using certipy tool and its vast options we can find vulnerable templates and use the same tool to abuse it to compromise the domain. refer to the [Certipy](https://github.com/ly4k/Certipy) github for its command and usage.
 
-**Finding Vulnerable Template ESC1**
+****Finding Vulnerable Template ESC1****
 
 The following command will show information about certificate authorities and vulnerable certificate templates.
 
@@ -124,7 +124,7 @@ Vulnerable certificate template “ESC-1” found, which have “Client Authenti
 
 ![image](https://github.com/Redfox-Secuirty/Abusing-AD-CS-Certificate-Template---ESC1-ESC2-ESC3/assets/173128884/d575e513-1dd0-4caf-b8fa-97a79e0a4a65)
 
-## **Abusing Vulnerable Template ESC1**
+**## **Abusing Vulnerable Template ESC1****
 
 To abuse ESC-1 vulnerable template, we can use certipy tool to request for the new certificate by specifying UPN of Administrator user, by doing this, it will request for ESC-1 certificate using Administrator UPN, later we can use this certificate to authenticate as Administrator.
 
