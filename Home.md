@@ -124,7 +124,7 @@ Vulnerable certificate template “ESC-1” found, which have “Client Authenti
 
 ![image](https://github.com/Redfox-Secuirty/Abusing-AD-CS-Certificate-Template---ESC1-ESC2-ESC3/assets/173128884/d575e513-1dd0-4caf-b8fa-97a79e0a4a65)
 
-**## **Abusing Vulnerable Template ESC1****
+**Abusing Vulnerable Template ESC1**
 
 To abuse ESC-1 vulnerable template, we can use certipy tool to request for the new certificate by specifying UPN of Administrator user, by doing this, it will request for ESC-1 certificate using Administrator UPN, later we can use this certificate to authenticate as Administrator.
 
