@@ -90,7 +90,7 @@ The primary misconfiguration in this domain escalation scenario involves “Clie
 
 Suppose we compromise the domain account sara; we can utilize it to enumerate the CA's certificate templates to identify those that allow the inclusion of alternate names (SAN) and specified “Client Authentication” EKU. If such templates are found, we can request a certificate using the compromised sara account's credentials, including the desired alternate account (e.g., Administrator) in the SAN field. Upon successful issuance of the certificate, the ADCS server sends the certificate back, enabling us to use it to authenticate as the specified account in the SAN. This could potentially lead to unauthorized access and privilege escalation by authenticating as a higher-privileged user using the acquired certificate as credentials.
 
-**## **ESC1 Abuse Requirements****
+**ESC1 Abuse Requirements**
 
 The following conditions should be met to abuse ESC1:
 
@@ -106,7 +106,7 @@ The following conditions should be met to abuse ESC1:
 
 > * The certificate template should allows requesters to specify a subjectAltName in the CSR.
 
-**### **ESC1 Enumeration****
+**ESC1 Enumeration**
 
 This section will cover how to enumerate ADCS to find vulnerable components like, misconfigured certificate templates.
 
